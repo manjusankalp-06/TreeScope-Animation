@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Black Tree Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Red-Black Tree Visualizer</h1>
+        <p>Interactive 3D Data Structure Visualization</p>
+    </header>
+
+    <div class="controls">
+        <input type="number" id="value" placeholder="Enter node value">
+        <button onclick="insertNode()">Insert</button>
+        <button onclick="deleteNode()">Delete</button>
+        <button onclick="resetTree()">Reset</button>
+        <button onclick="loadExample()">Example</button>
+    </div>
+
+    <div class="legend">
+        <span class="red">● RED NODE</span>
+        <span class="black">● BLACK NODE</span>
+    </div>
+
+    <p id="status">Enter a number to begin.</p>
+    <div id="tree"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

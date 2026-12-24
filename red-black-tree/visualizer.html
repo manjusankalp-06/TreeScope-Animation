@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Data Structures Visualizer</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 25px 15px 10px;
+}
+
+h1 {
+    color: #70b7ff;
+    font-size: 30px;
+}
+
+header p { color: #aebbd0; }
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+}
+
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    margin: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover { background: #217dbb; }
+
+.tabs button {
+    background: #263750;
+    padding: 13px 22px;
+}
+
+.tabs button.active { background: #3498db; }
+
+.panel {
+    display: none;
+    padding: 15px;
+}
+
+.panel.active { display: block; }
+
+.panel h2 { color: #70b7ff; }
+
+.controls { margin: 18px auto; }
+
+input {
+    padding: 11px;
+    width: 125px;
+    border: none;
+    border-radius: 6px;
+    margin: 5px;
+    font-size: 14px;
+}
+
+.visual {
+    width: 95%;
+    max-width: 1200px;
+    min-height: 450px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #172438;
+    border-radius: 12px;
+    overflow: auto;
+}
+
+svg {
+    display: block;
+    margin: auto;
+    min-width: 650px;
+}
+
+.status {
+    color: #aebbd0;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.legend {
+    color: #cbd5e1;
+    margin: 12px;
+}
+
+footer {
+    padding: 25px;
+    color: #64748b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DATA STRUCTURES VISUALIZER</h1>
+    <p>Interactive Visualization of Advanced Tree Data Structures</p>
+</header>
+
+<div class="tabs">
+    <button class="active" onclick="showTab('rb',this)">Red-Black Tree</button>
+    <button onclick="showTab('interval',this)">Interval Tree</button>
+    <button onclick="showTab('segment',this)">Segment Tree</button>
+    <button onclick="showTab('union',this)">Union-Find Tree</button>
+</div>
+
+<!-- RED BLACK TREE -->
+
+<section id="rb" class="panel active">
+
+<h2>Red-Black Tree</h2>
+<p>Self-balancing Binary Search Tree</p>
+
+<div class="controls">
+    <input id="rbValue" type="number" placeholder="Enter value">
+    <button onclick="rbInsert()">Insert</button>
+    <button onclick="rbDelete()">Delete</button>
+    <button onclick="rbExample()">Example</button>
+    <button onclick="rbReset()">Reset</button>
+</div>
+
+<div class="legend">
+    <span style="color:#ef4444">● RED NODE</span>
+    &nbsp;&nbsp;
+    <span style="color:#94a3b8">● BLACK NODE</span>
+</div>
+
+<p class="status" id="rbStatus">Enter a number to begin.</p>
+
+<div class="visual">
+    <svg id="rbSVG" height="430"></svg>
+</div>
+
+</section>
+
+<!-- INTERVAL TREE -->
+
+<section id="interval" class="panel">
+
+<h2>Interval Tree</h2>
+<p>Stores intervals and searches overlapping intervals.</p>
+
+<div class="controls">
+    <input id="iLow" type="number" placeholder="Start">
+    <input id="iHigh" type="number" placeholder="End">
+    <button onclick="intervalInsert()">Insert Interval</button>
+    <br>
+    <input id="iSearchLow" type="number" placeholder="Search start">
+    <input id="iSearchHigh" type="number" placeholder="Search end">
+    <button onclick="intervalSearch()">Search Overlap</button>
+    <button onclick="intervalExample()">Example</button>
+    <button onclick="intervalReset()">Reset</button>
+</div>
+
+<p class="status" id="iStatus">Enter an interval to begin.</p>
+
+<div class="visual">
+    <svg id="iSVG" height="430"></svg>
+</div>
+
+</section>
+
+<!-- SEGMENT TREE -->
+
+<section id="segment" class="panel">
+
+<h2>Segment Tree</h2>
+<p>Range Sum Queries and Point Updates</p>
+
+<div class="controls">
+    <input id="segArray" style="width:250px"
+        placeholder="1,3,5,7,9,11">
+    <button onclick="segBuild()">Build Tree</button>
+    <br>
+    <input id="segL" type="number" placeholder="Start index">
+    <input id="segR" type="number" placeholder="End index">
+    <button onclick="segQuery()">Range Sum</button>
+    <br>
+    <input id="segIndex" type="number" placeholder="Index">
+    <input id="segValue" type="number" placeholder="New value">
+    <button onclick="segUpdate()">Update</button>
+    <button onclick="segExample()">Example</button>
+    <button onclick="segReset()">Reset</button>
+</div>
+
+<p class="status" id="segStatus">Enter array values to begin.</p>
+
+<div class="visual">
+    <svg id="segSVG" height="430"></svg>
+</div>
+
+</section>
+
+<!-- UNION FIND -->
+
+<section id="union" class="panel">
+
+<h2>Union-Find Tree</h2>
+<p>Disjoint Set Union (DSU)</p>
+
+<div class="controls">
+    <input id="ufElements" style="width:250px"
+        placeholder="0,1,2,3,4,5">
+    <button onclick="ufBuild()">Create Sets</button>
+    <br>
+    <input id="ufA" type="number" placeholder="Element A">
+    <input id="ufB" type="number" placeholder="Element B">
+    <button onclick="ufUnion()">Union</button>
+    <button onclick="ufFind()">Find</button>
+    <button onclick="ufExample()">Example</button>
+    <button onclick="ufReset()">Reset</button>
+</div>
+
+<p class="status" id="ufStatus">Create elements first.</p>
+
+<div class="visual">
+    <svg id="ufSVG" height="430"></svg>
+</div>
+
+</section>
+
+<footer>
+    Advanced Data Structures | Interactive Visualization Project
+</footer>
+
+<script>
+
+// ============================================
+// COMMON FUNCTIONS
+// ============================================
+
+function showTab(id, button) {
+    document.querySelectorAll(".panel").forEach(p =>
+        p.classList.remove("active")
+    );
+
+    document.querySelectorAll(".tabs button").forEach(b =>
+        b.classList.remove("active")
+    );
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+function svgNode(svg, x, y, label, color, radius=25) {
+    let circle = document.createElementNS(
+        "http://www.w3.org/2000/svg", "circle"
+    );
+
+    circle.setAttribute("cx", x);
+    circle.setAttribute("cy", y);
+    circle.setAttribute("r", radius);
+    circle.setAttribute("fill", color);
+    circle.setAttribute("stroke", "white");
+    circle.setAttribute("stroke-width", "2");
+
+    svg.appendChild(circle);
+
+    let text = document.createElementNS(
+        "http://www.w3.org/2000/svg", "text"
+    );
+
+    text.setAttribute("x", x);
+    text.setAttribute("y", y + 5);
+    text.setAttribute("fill", "white");
+    text.setAttribute("font-size", "13");
+    text.setAttribute("font-weight", "bold");
+    text.setAttribute("text-anchor", "middle");
+
+    text.textContent = label;
+    svg.appendChild(text);
+}
+
+function svgLine(svg, a, b) {
+    let line = document.createElementNS(
+        "http://www.w3.org/2000/svg", "line"
+    );
+
+    line.setAttribute("x1", a.x);
+    line.setAttribute("y1", a.y);
+    line.setAttribute("x2", b.x);
+    line.setAttribute("y2", b.y);
+    line.setAttribute("stroke", "#94a3b8");
+    line.setAttribute("stroke-width", "2");
+
+    svg.appendChild(line);
+}
+
+// ============================================
+// 1. RED BLACK TREE
+// ============================================
+
+const RED = 0;
+const BLACK = 1;
+
+class RBNode {
+    constructor(value, color=RED) {
+        this.v = value;
+        this.c = color;
+        this.left = null;
+        this.right = null;
+        this.p = null;
+        this.x = 0;
+        this.y = 0;
+    }
+}
+
+class RBTree {
+    constructor() {
+        this.nil = new RBNode(null, BLACK);
+        this.nil.left = this.nil;
+        this.nil.right = this.nil;
+        this.nil.p = this.nil;
+        this.root = this.nil;
+    }
+
+    rotateLeft(x) {
+        let y = x.right;
+        x.right = y.left;
+
+        if (y.left !== this.nil)
+            y.left.p = x;
+
+        y.p = x.p;
+
+        if (x.p === this.nil)
+            this.root = y;
+        else if (x === x.p.left)
+            x.p.left = y;
+        else
+            x.p.right = y;
+
+        y.left = x;
+        x.p = y;
+    }
+
+    rotateRight(y) {
+        let x = y.left;
+        y.left = x.right;
+
+        if (x.right !== this.nil)
+            x.right.p = y;
+
+        x.p = y.p;
+
+        if (y.p === this.nil)
+            this.root = x;
+        else if (y === y.p.right)
+            y.p.right = x;
+        else
+            y.p.left = x;
+
+        x.right = y;
+        y.p = x;
+    }
+
+    insert(v) {
+        let z = new RBNode(v);
+        z.left = this.nil;
+        z.right = this.nil;
+
+        let y = this.nil;
+        let x = this.root;
+
+        while (x !== this.nil) {
+            y = x;
+
+            if (v === x.v) return false;
+
+            x = v < x.v ? x.left : x.right;
+        }
+
+        z.p = y;
+
+        if (y === this.nil)
+            this.root = z;
+        else if (v < y.v)
+            y.left = z;
+        else
+            y.right = z;
+
+        this.insertFix(z);
+        return true;
+    }
+
+    insertFix(z) {
+        while (z.p.c === RED) {
+            if (z.p === z.p.p.left) {
+                let y = z.p.p.right;
+
+                if (y.c === RED) {
+                    z.p.c = BLACK;
+                    y.c = BLACK;
+                    z.p.p.c = RED;
+                    z = z.p.p;
+                } else {
+                    if (z === z.p.right) {
+                        z = z.p;
+                        this.rotateLeft(z);
+                    }
+
+                    z.p.c = BLACK;
+                    z.p.p.c = RED;
+                    this.rotateRight(z.p.p);
+                }
+            } else {
+                let y = z.p.p.left;
+
+                if (y.c === RED) {
+                    z.p.c = BLACK;
+                    y.c = BLACK;
+                    z.p.p.c = RED;
+                    z = z.p.p;
+                } else {
+                    if (z === z.p.left) {
+                        z = z.p;
+                        this.rotateRight(z);
+                    }
+
+                    z.p.c = BLACK;
+                    z.p.p.c = RED;
+                    this.rotateLeft(z.p.p);
+                }
+            }
+        }
+
+        this.root.c = BLACK;
+    }
+
+    minimum(x) {
+        while (x.left !== this.nil)
+            x = x.left;
+
+        return x;
+    }
+
+    transplant(u, v) {
+        if (u.p === this.nil)
+            this.root = v;
+        else if (u === u.p.left)
+            u.p.left = v;
+        else
+            u.p.right = v;
+
+        v.p = u.p;
+    }
+
+    find(v) {
+        let x = this.root;
+
+        while (x !== this.nil && x.v !== v)
+            x = v < x.v ? x.left : x.right;
+
+        return x;
+    }
+
+    delete(v) {
+        let z = this.find(v);
+
+        if (z === this.nil) return false;
+
+        let y = z;
+        let originalColor = y.c;
+        let x;
+
+        if (z.left === this.nil) {
+            x = z.right;
+            this.transplant(z, z.right);
+        } else if (z.right === this.nil) {
+            x = z.left;
+            this.transplant(z, z.left);
+        } else {
+            y = this.minimum(z.right);
+            originalColor = y.c;
+            x = y.right;
+
+            if (y.p === z) {
+                x.p = y;
+            } else {
+                this.transplant(y, y.right);
+                y.right = z.right;
+                y.right.p = y;
+            }
+
+            this.transplant(z, y);
+            y.left = z.left;
+            y.left.p = y;
+            y.c = z.c;
+        }
+
+        if (originalColor === BLACK)
+            this.deleteFix(x);
+
+        return true;
+    }
+
+    deleteFix(x) {
+        while (x !== this.root && x.c === BLACK) {
+            if (x === x.p.left) {
+                let w = x.p.right;
+
+                if (w.c === RED) {
+                    w.c = BLACK;
+                    x.p.c = RED;
+                    this.rotateLeft(x.p);
+                    w = x.p.right;
+                }
+
+                if (w.left.c === BLACK && w.right.c === BLACK) {
+                    w.c = RED;
+                    x = x.p;
+                } else {
+                    if (w.right.c === BLACK) {
+                        w.left.c = BLACK;
+                        w.c = RED;
+                        this.rotateRight(w);
+                        w = x.p.right;
+                    }
+
+                    w.c = x.p.c;
+                    x.p.c = BLACK;
+                    w.right.c = BLACK;
+                    this.rotateLeft(x.p);
+                    x = this.root;
+                }
+            } else {
+                let w = x.p.left;
+
+                if (w.c === RED) {
+                    w.c = BLACK;
+                    x.p.c = RED;
+                    this.rotateRight(x.p);
+                    w = x.p.left;
+                }
+
+                if (w.right.c === BLACK && w.left.c === BLACK) {
+                    w.c = RED;
+                    x = x.p;
+                } else {
+                    if (w.left.c === BLACK) {
+                        w.right.c = BLACK;
+                        w.c = RED;
+                        this.rotateLeft(w);
+                        w = x.p.left;
+                    }
+
+                    w.c = x.p.c;
+                    x.p.c = BLACK;
+                    w.left.c = BLACK;
+                    this.rotateRight(x.p);
+                    x = this.root;
+                }
+            }
+        }
+
+        x.c = BLACK;
+    }
+}
+
+let rb = new RBTree();
+
+function drawRB() {
+    let svg = document.getElementById("rbSVG");
+    svg.innerHTML = "";
+
+    if (rb.root === rb.nil) return;
+
+    let nodes = [];
+    let index = 0;
+    let depth = 0;
+
+    function layout(n, d) {
+        if (n === rb.nil) return;
+
+        layout(n.left, d+1);
+
+        n.x = 65 + index * 95;
+        n.y = 65 + d * 95;
+
+        index++;
+        depth = Math.max(depth, d);
+        nodes.push(n);
+
+        layout(n.right, d+1);
+    }
+
+    layout(rb.root, 0);
+
+    svg.setAttribute("width", Math.max(650, index*95+50));
+    svg.setAttribute("height", Math.max(430, (depth+1)*95+50));
+
+    nodes.forEach(n => {
+        if (n.left !== rb.nil) svgLine(svg,n,n.left);
+        if (n.right !== rb.nil) svgLine(svg,n,n.right);
+    });
+
+    nodes.forEach(n => {
+        svgNode(
+            svg, n.x, n.y, n.v,
+            n.c === RED ? "#ef4444" : "#202938"
+        );
+    });
+}
+
+function rbInsert() {
+    let input = document.getElementById("rbValue").value;
+
+    if (input === "" || !Number.isSafeInteger(Number(input))) {
+        rbStatus.textContent = "Enter a valid integer.";
+        return;
+    }
+
+    let v = Number(input);
+
+    if (!rb.insert(v)) {
+        rbStatus.textContent = "Duplicate values are not allowed.";
+        return;
+    }
+
+    rbStatus.textContent = "Inserted " + v + " successfully.";
+    rbValue.value = "";
+    drawRB();
+}
+
+function rbDelete() {
+    let input = rbValue.value;
+
+    if (input === "" || !Number.isSafeInteger(Number(input))) {
+        rbStatus.textContent = "Enter a valid integer.";
+        return;
+    }
+
+    let v = Number(input);
+
+    if (!rb.delete(v)) {
+        rbStatus.textContent = "Value not found.";
+        return;
+    }
+
+    rbStatus.textContent = "Deleted " + v + " successfully.";
+    rbValue.value = "";
+    drawRB();
+}
+
+function rbExample() {
+    rb = new RBTree();
+    [10,20,30,15,25,5,1].forEach(v => rb.insert(v));
+    rbStatus.textContent = "Example loaded successfully.";
+    drawRB();
+}
+
+function rbReset() {
+    rb = new RBTree();
+    rbStatus.textContent = "Tree cleared.";
+    drawRB();
+}
+
+// ============================================
+// 2. INTERVAL TREE
+// ============================================
+
+class IntervalNode {
+    constructor(low, high) {
+        this.low = low;
+        this.high = high;
+        this.max = high;
+        this.left = null;
+        this.right = null;
+        this.x = 0;
+        this.y = 0;
+    }
+}
+
+let intervalRoot = null;
+
+function intervalAdd(root, low, high) {
+    if (!root)
+        return new IntervalNode(low, high);
+
+    if (low < root.low)
+        root.left = intervalAdd(root.left, low, high);
+    else
+        root.right = intervalAdd(root.right, low, high);
+
+    root.max = Math.max(
+        root.high,
+        root.left ? root.left.max : -Infinity,
+        root.right ? root.right.max : -Infinity
+    );
+
+    return root;
+}
+
+function overlapSearch(root, low, high, result=[]) {
+    if (!root) return result;
+
+    if (root.low <= high && root.high >= low)
+        result.push(`[${root.low},${root.high}]`);
+
+    if (root.left && root.left.max >= low)
+        overlapSearch(root.left, low, high, result);
+
+    if (root.right && root.low <= high)
+        overlapSearch(root.right, low, high, result);
+
+    return result;
+}
+
+function drawInterval() {
+    let svg = document.getElementById("iSVG");
+    svg.innerHTML = "";
+
+    if (!intervalRoot) return;
+
+    let nodes = [];
+    let index = 0;
+    let depth = 0;
+
+    function layout(n,d) {
+        if (!n) return;
+
+        layout(n.left,d+1);
+
+        n.x = 80 + index*120;
+        n.y = 60 + d*100;
+
+        index++;
+        depth = Math.max(depth,d);
+        nodes.push(n);
+
+        layout(n.right,d+1);
+    }
+
+    layout(intervalRoot,0);
+
+    svg.setAttribute("width",Math.max(650,index*120+50));
+    svg.setAttribute("height",Math.max(430,(depth+1)*100+60));
+
+    nodes.forEach(n => {
+        if(n.left) svgLine(svg,n,n.left);
+        if(n.right) svgLine(svg,n,n.right);
+    });
+
+    nodes.forEach(n => {
+        svgNode(svg,n.x,n.y,
+            `[${n.low},${n.high}]`,"#2563eb",32);
+
+        let t = document.createElementNS(
+            "http://www.w3.org/2000/svg","text"
+        );
+
+        t.setAttribute("x",n.x);
+        t.setAttribute("y",n.y+47);
+        t.setAttribute("fill","#70b7ff");
+        t.setAttribute("font-size","13");
+        t.setAttribute("text-anchor","middle");
+        t.textContent = "Max: "+n.max;
+
+        svg.appendChild(t);
+    });
+}
+
+function intervalInsert() {
+    let l = document.getElementById("iLow").value;
+    let h = document.getElementById("iHigh").value;
+
+    if(l === "" || h === "" || !Number.isFinite(Number(l)) ||
+       !Number.isFinite(Number(h)) || Number(l)>Number(h)) {
+        iStatus.textContent = "Enter a valid interval.";
+        return;
+    }
+
+    intervalRoot = intervalAdd(intervalRoot,Number(l),Number(h));
+    iStatus.textContent = `Inserted [${l},${h}] successfully.`;
+    drawInterval();
+}
+
+function intervalSearch() {
+    let l = document.getElementById("iSearchLow").value;
+    let h = document.getElementById("iSearchHigh").value;
+
+    if(l === "" || h === "" || Number(l)>Number(h)) {
+        iStatus.textContent = "Enter a valid search interval.";
+        return;
+    }
+
+    let result = overlapSearch(intervalRoot,Number(l),Number(h));
+
+    iStatus.textContent = result.length
+        ? "Overlapping intervals: "+result.join(", ")
+        : "No overlapping intervals found.";
+}
+
+function intervalExample() {
+    intervalRoot = null;
+
+    [[15,20],[10,30],[17,19],[5,20],[12,15],[30,40]]
+        .forEach(a => intervalRoot=intervalAdd(intervalRoot,a[0],a[1]));
+
+    iStatus.textContent = "Interval Tree example loaded.";
+    drawInterval();
+}
+
+function intervalReset() {
+    intervalRoot = null;
+    iStatus.textContent = "Interval Tree reset.";
+    drawInterval();
+}
+
+// ============================================
+// 3. SEGMENT TREE
+// ============================================
+
+let segArray = [];
+let segRoot = null;
+
+class SegmentNode {
+    constructor(l,r,sum) {
+        this.l = l;
+        this.r = r;
+        this.sum = sum;
+        this.left = null;
+        this.right = null;
+        this.x = 0;
+        this.y = 0;
+    }
+}
+
+function makeSegment(arr,l,r) {
+    if(l===r)
+        return new SegmentNode(l,r,arr[l]);
+
+    let mid = Math.floor((l+r)/2);
+    let node = new SegmentNode(l,r,0);
+
+    node.left = makeSegment(arr,l,mid);
+    node.right = makeSegment(arr,mid+1,r);
+
+    node.sum = node.left.sum + node.right.sum;
+
+    return node;
+}
+
+function segmentSum(node,l,r) {
+    if(!node || r<node.l || l>node.r)
+        return 0;
+
+    if(l<=node.l && node.r<=r)
+        return node.sum;
+
+    return segmentSum(node.left,l,r) +
+           segmentSum(node.right,l,r);
+}
+
+function segmentUpdate(node,index,value) {
+    if(node.l===node.r) {
+        node.sum=value;
+        return;
+    }
+
+    if(index<=node.left.r)
+        segmentUpdate(node.left,index,value);
+    else
+        segmentUpdate(node.right,index,value);
+
+    node.sum=node.left.sum+node.right.sum;
+}
+
+function drawSegment() {
+    let svg=document.getElementById("segSVG");
+    svg.innerHTML="";
+
+    if(!segRoot) return;
+
+    let nodes=[];
+    let index=0;
+    let depth=0;
+
+    function layout(n,d) {
+        if(!n) return;
+
+        layout(n.left,d+1);
+
+        n.x=65+index*100;
+        n.y=55+d*100;
+
+        index++;
+        depth=Math.max(depth,d);
+        nodes.push(n);
+
+        layout(n.right,d+1);
+    }
+
+    layout(segRoot,0);
+
+    svg.setAttribute("width",Math.max(650,index*100+50));
+    svg.setAttribute("height",Math.max(430,(depth+1)*100+60));
+
+    nodes.forEach(n=>{
+        if(n.left) svgLine(svg,n,n.left);
+        if(n.right) svgLine(svg,n,n.right);
+    });
+
+    nodes.forEach(n=>{
+        svgNode(svg,n.x,n.y,n.sum,"#059669",27);
+
+        let t=document.createElementNS(
+            "http://www.w3.org/2000/svg","text"
+        );
+
+        t.setAttribute("x",n.x);
+        t.setAttribute("y",n.y+44);
+        t.setAttribute("fill","#aebbd0");
+        t.setAttribute("font-size","12");
+        t.setAttribute("text-anchor","middle");
+        t.textContent=`[${n.l},${n.r}]`;
+
+        svg.appendChild(t);
+    });
+}
+
+function segBuild() {
+    let input=document.getElementById("segArray").value.trim();
+
+    let arr=input.split(",").map(v=>Number(v.trim()));
+
+    if(!input || arr.length>32 || arr.some(v=>!Number.isFinite(v))) {
+        segStatus.textContent="Enter up to 32 valid numbers.";
+        return;
+    }
+
+    segArray=arr;
+    segRoot=makeSegment(arr,0,arr.length-1);
+
+    segStatus.textContent="Segment Tree built successfully.";
+    drawSegment();
+}
+
+function segQuery() {
+    if(!segRoot) {
+        segStatus.textContent="Build the tree first.";
+        return;
+    }
+
+    let l=document.getElementById("segL").value;
+    let r=document.getElementById("segR").value;
+
+    if(l==="" || r==="" ||
+       !Number.isInteger(Number(l)) ||
+       !Number.isInteger(Number(r)) ||
+       Number(l)<0 || Number(r)>=segArray.length ||
+       Number(l)>Number(r)) {
+        segStatus.textContent="Enter a valid range.";
+        return;
+    }
+
+    let answer=segmentSum(segRoot,Number(l),Number(r));
+
+    segStatus.textContent=`Range Sum [${l},${r}] = ${answer}`;
+}
+
+function segUpdate() {
+    if(!segRoot) {
+        segStatus.textContent="Build the tree first.";
+        return;
+    }
+
+    let i=document.getElementById("segIndex").value;
+    let v=document.getElementById("segValue").value;
+
+    if(i==="" || v==="" ||
+       !Number.isInteger(Number(i)) ||
+       Number(i)<0 || Number(i)>=segArray.length ||
+       !Number.isFinite(Number(v))) {
+        segStatus.textContent="Enter a valid index and value.";
+        return;
+    }
+
+    segArray[Number(i)]=Number(v);
+    segmentUpdate(segRoot,Number(i),Number(v));
+
+    segStatus.textContent=`Index ${i} updated to ${v}.`;
+    drawSegment();
+}
+
+function segExample() {
+    segArray=[1,3,5,7,9,11];
+    segRoot=makeSegment(segArray,0,segArray.length-1);
+
+    segStatus.textContent="Example array: [1,3,5,7,9,11]";
+    drawSegment();
+}
+
+function segReset() {
+    segArray=[];
+    segRoot=null;
+    segStatus.textContent="Segment Tree reset.";
+    drawSegment();
+}
+
+// ============================================
+// 4. UNION-FIND TREE
+// ============================================
+
+let ufParent=[];
+let ufRank=[];
+let ufElements=[];
+
+function ufFindRoot(x) {
+    if(ufParent[x]!==x)
+        ufParent[x]=ufFindRoot(ufParent[x]);
+
+    return ufParent[x];
+}
+
+function ufMerge(a,b) {
+    let ra=ufFindRoot(a);
+    let rb=ufFindRoot(b);
+
+    if(ra===rb) return false;
+
+    if(ufRank[ra]<ufRank[rb]) {
+        ufParent[ra]=rb;
+    } else if(ufRank[ra]>ufRank[rb]) {
+        ufParent[rb]=ra;
+    } else {
+        ufParent[rb]=ra;
+        ufRank[ra]++;
+    }
+
+    return true;
+}
+
+function drawUnion() {
+    let svg=document.getElementById("ufSVG");
+    svg.innerHTML="";
+
+    if(!ufParent.length) return;
+
+    let roots=[];
+
+    for(let i=0;i<ufParent.length;i++)
+        if(ufParent[i]===i) roots.push(i);
+
+    let children=new Map();
+
+    for(let i=0;i<ufParent.length;i++) {
+        if(ufParent[i]!==i) {
+            if(!children.has(ufParent[i]))
+                children.set(ufParent[i],[]);
+
+            children.get(ufParent[i]).push(i);
+        }
+    }
+
+    let positions=new Map();
+    let group=0;
+
+    function layout(node,depth,groupX,counter) {
+        let kids=children.get(node)||[];
+
+        if(kids.length===0) {
+            let x=groupX+counter.value*75;
+            counter.value++;
+
+            positions.set(node,{
+                x:x,
+                y:60+depth*95
+            });
+
+            return;
+        }
+
+        kids.forEach(child=>
+            layout(child,depth+1,groupX,counter)
+        );
+
+        let childPos=kids.map(k=>positions.get(k));
+
+        positions.set(node,{
+            x:childPos.reduce((s,p)=>s+p.x,0)/childPos.length,
+            y:60+depth*95
+        });
+    }
+
+    roots.forEach(root=>{
+        let counter={value:0};
+        layout(root,0,group*250+70,counter);
+        group++;
+    });
+
+    let maxX=Math.max(650,...[...positions.values()].map(p=>p.x+60));
+    let maxY=Math.max(430,...[...positions.values()].map(p=>p.y+60));
+
+    svg.setAttribute("width",maxX);
+    svg.setAttribute("height",maxY);
+
+    for(let i=0;i<ufParent.length;i++) {
+        if(ufParent[i]!==i)
+            svgLine(svg,positions.get(ufParent[i]),positions.get(i));
+    }
+
+    for(let i=0;i<ufParent.length;i++) {
+        let p=positions.get(i);
+
+        svgNode(svg,p.x,p.y,ufElements[i],
+            ufParent[i]===i ? "#7c3aed" : "#2563eb",24);
+    }
+}
+
+function ufBuild() {
+    let input=document.getElementById("ufElements").value.trim();
+
+    let values=input.split(",").map(v=>Number(v.trim()));
+
+    if(!input || values.length>30 ||
+       values.some(v=>!Number.isSafeInteger(v)) ||
+       new Set(values).size!==values.length) {
+        ufStatus.textContent="Enter up to 30 unique integers.";
+        return;
+    }
+
+    ufElements=values;
+    ufParent=values.map((_,i)=>i);
+    ufRank=values.map(()=>0);
+
+    ufStatus.textContent="Disjoint sets created successfully.";
+    drawUnion();
+}
+
+function ufGetIndices() {
+    let a=document.getElementById("ufA").value;
+    let b=document.getElementById("ufB").value;
+
+    let i=ufElements.indexOf(Number(a));
+    let j=ufElements.indexOf(Number(b));
+
+    if(a==="" || b==="" || i===-1 || j===-1) {
+        ufStatus.textContent="Enter two existing elements.";
+        return null;
+    }
+
+    return [i,j];
+}
+
+function ufUnion() {
+    if(!ufParent.length) {
+        ufStatus.textContent="Create sets first.";
+        return;
+    }
+
+    let indices=ufGetIndices();
+    if(!indices) return;
+
+    let [a,b]=indices;
+
+    if(ufMerge(a,b))
+        ufStatus.textContent="Union operation completed.";
+    else
+        ufStatus.textContent="Both elements already belong to the same set.";
+
+    drawUnion();
+}
+
+function ufFind() {
+    if(!ufParent.length) {
+        ufStatus.textContent="Create sets first.";
+        return;
+    }
+
+    let indices=ufGetIndices();
+    if(!indices) return;
+
+    let [a,b]=indices;
+
+    let ra=ufFindRoot(a);
+    let rb=ufFindRoot(b);
+
+    ufStatus.textContent=
+        `Root of ${ufElements[a]} = ${ufElements[ra]}. `+
+        `Root of ${ufElements[b]} = ${ufElements[rb]}. `+
+        (ra===rb ? "Connected." : "Not connected.");
+
+    drawUnion();
+}
+
+function ufExample() {
+    ufElements=[0,1,2,3,4,5];
+    ufParent=ufElements.map((_,i)=>i);
+    ufRank=ufElements.map(()=>0);
+
+    ufMerge(0,1);
+    ufMerge(2,3);
+    ufMerge(0,2);
+
+    ufStatus.textContent="Union-Find example loaded.";
+    drawUnion();
+}
+
+function ufReset() {
+    if(!ufElements.length) {
+        ufStatus.textContent="Create sets first.";
+        return;
+    }
+
+    ufParent=ufElements.map((_,i)=>i);
+    ufRank=ufElements.map(()=>0);
+
+    ufStatus.textContent="All sets reset.";
+    drawUnion();
+}
+
+</script>
+
+</body>
+</html>

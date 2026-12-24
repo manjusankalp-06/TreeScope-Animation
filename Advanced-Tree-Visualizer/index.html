@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive visualizer for Red-Black, AVL, Interval, Segment and Disjoint Set data structures.">
+  <title>TreeScope | Advanced Data Structures Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">TL</div>
+    <div class="brand-copy">
+      <p class="eyebrow">ALGORITHM DESIGN • INTERACTIVE LEARNING</p>
+      <h1>TreeScope <span>Visualizer</span></h1>
+      <p class="subtitle">Explore how advanced data structures work, one operation at a time.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="structure-nav" aria-label="Choose a data structure">
+      <button class="nav-tab active" data-tab="rb" aria-selected="true"><span>01</span> Red-Black</button>
+      <button class="nav-tab" data-tab="avl" aria-selected="false"><span>02</span> AVL Tree</button>
+      <button class="nav-tab" data-tab="interval" aria-selected="false"><span>03</span> Interval</button>
+      <button class="nav-tab" data-tab="segment" aria-selected="false"><span>04</span> Segment</button>
+      <button class="nav-tab" data-tab="union" aria-selected="false"><span>05</span> Union-Find</button>
+    </nav>
+
+    <section class="intro-row">
+      <div>
+        <p class="eyebrow" id="section-kicker">SELF-BALANCING BINARY SEARCH TREE</p>
+        <h2 id="section-title">Red-Black Tree</h2>
+        <p id="section-description">A self-balancing binary search tree that maintains near-equal height using node colours and rotations.</p>
+      </div>
+      <div class="complexity-chip" id="complexity-chip">Search · Insert · Delete: O(log n)</div>
+    </section>
+
+    <section class="workspace">
+      <div class="toolbar" id="toolbar-rb">
+        <label class="field"><span>Node value</span><input id="rb-value" type="number" placeholder="e.g. 40"></label>
+        <button class="btn primary" id="rb-insert">Insert</button>
+        <button class="btn" id="rb-delete">Delete</button>
+        <button class="btn subtle" id="rb-example">Load example</button>
+        <button class="btn ghost" id="rb-reset">Reset</button>
+      </div>
+      <section class="animation-panel" id="rb-animation-panel" aria-label="Red-Black Tree animation controls">
+        <div class="animation-input-row">
+          <label class="field sequence-field"><span>Insertion sequence (comma-separated)</span><input id="rb-sequence" type="text" value="12, 324, 42, 2, 1, 3, 452" placeholder="12, 324, 42, 2, 1, 3, 452"></label>
+          <button class="btn primary" id="rb-build-animation">Create animation</button>
+          <label class="field speed-field"><span>Playback speed</span><select id="rb-speed"><option value="2000">Slow</option><option value="1000" selected>Normal</option><option value="400">Fast</option></select></label>
+        </div>
+        <div class="animation-controls">
+          <button class="btn primary" id="rb-play" type="button">▶ Play</button>
+          <button class="btn" id="rb-pause" type="button" disabled>Ⅱ Pause</button>
+          <button class="btn" id="rb-previous" type="button" disabled>⏮ Previous</button>
+          <button class="btn" id="rb-next" type="button" disabled>Next ⏭</button>
+          <button class="btn subtle" id="rb-restart" type="button" disabled>↻ Restart</button>
+          <span class="step-counter" id="rb-step-counter">No animation loaded</span>
+        </div>
+        <p class="animation-explanation" id="rb-step-explanation" aria-live="polite">Enter a sequence and select Create animation to see every insertion, recolouring and rotation step.</p>
+      </section>
+      <div class="toolbar hidden" id="toolbar-avl">
+        <label class="field"><span>Node value</span><input id="avl-value" type="number" placeholder="e.g. 30"></label>
+        <button class="btn primary" id="avl-insert">Insert</button>
+        <button class="btn" id="avl-delete">Delete</button>
+        <button class="btn subtle" id="avl-example">Load example</button>
+        <button class="btn ghost" id="avl-reset">Reset</button>
+      </div>
+      <div class="toolbar hidden" id="toolbar-interval">
+        <label class="field"><span>Start</span><input id="int-low" type="number" placeholder="e.g. 10"></label>
+        <label class="field"><span>End</span><input id="int-high" type="number" placeholder="e.g. 20"></label>
+        <button class="btn primary" id="int-insert">Insert interval</button>
+        <label class="field compact"><span>Search start</span><input id="int-query-low" type="number" placeholder="14"></label>
+        <label class="field compact"><span>Search end</span><input id="int-query-high" type="number" placeholder="16"></label>
+        <button class="btn" id="int-search">Find overlaps</button>
+        <button class="btn subtle" id="int-example">Example</button>
+        <button class="btn ghost" id="int-reset">Reset</button>
+      </div>
+      <div class="toolbar hidden" id="toolbar-segment">
+        <label class="field wide"><span>Array values (comma-separated)</span><input id="seg-array" type="text" placeholder="1, 3, 5, 7, 9, 11"></label>
+        <button class="btn primary" id="seg-build">Build tree</button>
+        <label class="field compact"><span>Range left</span><input id="seg-left" type="number" placeholder="0"></label>
+        <label class="field compact"><span>Range right</span><input id="seg-right" type="number" placeholder="3"></label>
+        <button class="btn" id="seg-query">Range sum</button>
+        <label class="field compact"><span>Update index</span><input id="seg-index" type="number" placeholder="2"></label>
+        <label class="field compact"><span>New value</span><input id="seg-value" type="number" placeholder="10"></label>
+        <button class="btn" id="seg-update">Update</button>
+        <button class="btn subtle" id="seg-example">Example</button>
+        <button class="btn ghost" id="seg-reset">Reset</button>
+      </div>
+      <div class="toolbar hidden" id="toolbar-union">
+        <label class="field wide"><span>Elements (comma-separated)</span><input id="uf-elements" type="text" placeholder="0, 1, 2, 3, 4, 5"></label>
+        <button class="btn primary" id="uf-create">Create sets</button>
+        <label class="field compact"><span>Element A</span><input id="uf-a" type="number" placeholder="0"></label>
+        <label class="field compact"><span>Element B</span><input id="uf-b" type="number" placeholder="3"></label>
+        <button class="btn" id="uf-union">Union</button>
+        <button class="btn" id="uf-find">Find</button>
+        <button class="btn subtle" id="uf-example">Example</button>
+        <button class="btn ghost" id="uf-reset">Reset</button>
+      </div>
+
+      <div class="status-line" role="status" aria-live="polite" id="status">Load the example or enter a value to begin.</div>
+      <div class="legend" id="legend"><span><i class="dot red"></i> Red node</span><span><i class="dot dark"></i> Black node</span></div>
+      <div class="visual-stage" id="visual-stage">
+        <div class="empty-state" id="empty-state"><div class="empty-icon">⌘</div><strong>Your visualization will appear here</strong><span>Choose an operation or load the example data.</span></div>
+        <svg id="tree-svg" role="img" aria-label="Data structure tree visualization"></svg>
+      </div>
+      <div class="details-grid">
+        <article class="detail-card"><p class="eyebrow">CURRENT STRUCTURE</p><strong id="metric-count">0 nodes</strong><span id="metric-note">No data loaded</span></article>
+        <article class="detail-card"><p class="eyebrow">LAST OPERATION</p><strong id="metric-operation">Waiting</strong><span id="metric-result">Ready for input</span></article>
+        <article class="detail-card"><p class="eyebrow">ALGORITHM NOTE</p><strong id="metric-complexity">O(log n)</strong><span id="metric-explanation">Balanced tree operations</span></article>
+      </div>
+    </section>
+
+    <section class="concept-panel">
+      <div><p class="eyebrow">LEARN THE IDEA</p><h3 id="concept-title">Why Red-Black Trees?</h3></div>
+      <p id="concept-text">Red-Black Trees use colour rules and rotations to keep the height logarithmic, so search, insertion and deletion remain efficient.</p>
+    </section>
+  </main>
+  <footer>TreeScope · Advanced Data Structures Visualizer · Educational project</footer>
+  <script src="app.js"></script>
+</body>
+</html>

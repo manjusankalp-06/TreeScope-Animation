@@ -1,0 +1,34 @@
+START HERE - TREESCOPE FIVE DATA STRUCTURES VISUALIZER
+
+Your original project files have been preserved.
+The new, clean five-structure website is in:
+
+  Advanced-Tree-Visualizer/
+
+RUN ON MAC TERMINAL
+1. Open Terminal in the Project-Updated folder.
+2. Run:
+   cd Advanced-Tree-Visualizer
+   python3 -m http.server 8000
+3. Open Safari or Chrome:
+   http://localhost:8000/
+4. Stop the server with Control + C.
+
+The new website contains:
+- Red-Black Tree with step-by-step insertion animation and playback controls
+- AVL Tree
+- Interval Tree (AVL-balanced and augmented with max endpoint)
+- Segment Tree (range sum and point update)
+- Union-Find / Disjoint Set Forest
+
+Files in Advanced-Tree-Visualizer:
+- index.html
+- styles.css
+- app.js
+- README.txt
+
+IMPORTANT
+Do not delete your original files. The new application is separate so it does not overwrite the earlier Red-Black Tree implementation.
+
+RED-BLACK TREE ANIMATION
+Open the Red-Black Tree tab, edit the insertion sequence if desired, and click Create animation. It starts playing automatically. Use Play, Pause, Previous, Next, Restart and the speed selector.

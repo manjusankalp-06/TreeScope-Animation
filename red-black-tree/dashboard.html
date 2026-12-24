@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .tabs button {
+            padding: 12px 20px;
+            background: #263750;
+        }
+
+        .tabs button.active {
+            background: #3498db;
+        }
+
+        .panel {
+            display: none;
+            padding: 20px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .visual {
+            background: #172438;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px auto;
+            max-width: 1100px;
+            overflow-x: auto;
+        }
+
+        .visual svg {
+            min-width: 650px;
+            width: 100%;
+            height: 430px;
+        }
+
+        .visual input {
+            width: 110px;
+        }
+
+        .visual button {
+            margin: 5px;
+        }
+
+        .node-label {
+            fill: white;
+            font-size: 15px;
+            text-anchor: middle;
+            dominant-baseline: middle;
+            font-weight: bold;
+        }
+
+        .edge {
+            stroke: #94a3b8;
+            stroke-width: 2;
+        }
+
+        .info {
+            color: #aebbd0;
+            margin: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Data Structures Visualizer</h1>
+    <p>Interactive Visualization of Advanced Trees</p>
+</header>
+
+<nav class="tabs">
+    <button class="active" onclick="showTab('rb',this)">Red-Black Tree</button>
+    <button onclick="showTab('interval',this)">Interval Tree</button>
+    <button onclick="showTab('segment',this)">Segment Tree</button>
+    <button onclick="showTab('union',this)">Union Tree</button>
+</nav>
+
+<section id="rb" class="panel active">
+    <h2>Red-Black Tree</h2>
+    <p>Original 3D Red-Black Tree implementation</p>
+    <iframe src="index.html"
+        style="width:100%;height:750px;border:0;border-radius:12px;background:#101827">
+    </iframe>
+</section>
+
+<section id="interval" class="panel">
+    <h2>Interval Tree Visualization</h2>
+    <p>Insert intervals and search for overlapping intervals.</p>
+
+    <div class="visual">
+        <input id="ilo" type="number" placeholder="Start">
+        <input id="ihi" type="number" placeholder="End">
+        <button onclick="insertInterval()">Insert Interval</button>
+        <br>
+        <input id="qlo" type="number" placeholder="Search start">
+        <input id="qhi" type="number" placeholder="Search end">
+        <button onclick="searchInterval()">Search Overlap</button>
+        <button onclick="resetInterval()">Reset</button>
+        <p id="istatus" class="info">Enter an interval.</p>
+        <svg id="intervalSVG"></svg>
+    </div>
+</section>
+
+<section id="segment" class="panel">
+    <h2>Segment Tree Visualization</h2>
+    <p>Build a tree for range sum queries and updates.</p>
+
+    <div class="visual">
+        <input id="segvalues" placeholder="1,3,5,7,9,11" style="width:240px">
+        <button onclick="buildSegment()">Build Tree</button>
+        <br>
+        <input id="slo" type="number" placeholder="Range start">
+        <input id="shi" type="number" placeholder="Range end">
+        <button onclick="querySegment()">Range Sum</button>
+        <br>
+        <input id="sindex" type="number" placeholder="Index">
+        <input id="svalue" type="number" placeholder="New value">
+        <button onclick="updateSegment()">Update</button>
+        <p id="sstatus" class="info">Enter array values and build.</p>
+        <svg id="segmentSVG"></svg>
+    </div>
+</section>
+
+<section id="union" class="panel">
+    <h2>Union-Find Tree Visualization</h2>
+    <p>Disjoint Set Union with path compression and union by rank.</p>
+
+    <div class="visual">
+        <input id="uelements" placeholder="0,1,2,3,4,5" style="width:200px">
+        <button onclick="buildUnion()">Create Sets</button>
+        <br>
+        <input id="ua" type="number" placeholder="Element A">
+        <input id="ub" type="number" placeholder="Element B">
+        <button onclick="unionSets()">Union</button>
+        <button onclick="findSet()">Find</button>
+        <button onclick="resetUnion()">Reset</button>
+        <p id="ustatus" class="info">Create elements first.</p>
+        <svg id="unionSVG"></svg>
+    </div>
+</section>
+
+<script src="visualizers.js"></script>
+
+</body>
+</html>

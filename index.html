@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Red Black Tree Visualizer</title>
+<style>
+body {
+    font-family: Arial;
+    background: #eef2ff;
+    text-align: center;
+    margin: 0;
+}
+h1 { color: #172554; padding: 20px; }
+.controls { margin: 20px; }
+input, button {
+    padding: 12px;
+    margin: 5px;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+    font-size: 16px;
+}
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+#tree {
+    width: 100%;
+    height: 520px;
+    overflow: auto;
+}
+svg {
+    min-width: 100%;
+    height: 500px;
+}
+.status { color: #334155; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Red-Black Tree Visualizer</h1>
+
+<div class="controls">
+    <input id="num" type="number" placeholder="Enter a number">
+    <button onclick="insert()">Insert</button>
+    <button onclick="example()">Load Example</button>
+    <button onclick="reset()">Reset</button>
+</div>
+
+<p class="status" id="status">Enter a number to start.</p>
+
+<p>
+    <span style="color:red">● RED NODE</span>
+    &nbsp;&nbsp;
+    <span style="color:black">● BLACK NODE</span>
+</p>
+
+<div id="tree">
+    <svg id="svg"></svg>
+</div>
+
+<script>
+const RED = 0, BLACK = 1;
+
+class Node {
+    constructor(v) {
+        this.v = v;
+        this.c = RED;
+        this.left = null;
+        this.right = null;
+        this.p = null;
+    }
+}
+
+class RBTree {
+    constructor() {
+        this.nil = new Node(null);
+        this.nil.c = BLACK;
+        this.nil.left = this.nil;
+        this.nil.right = this.nil;
+        this.nil.p = this.nil;
+        this.root = this.nil;
+    }
+
+    rotateLeft(x) {
+        let y = x.right;
+        x.right = y.left;
+
+        if (y.left !== this.nil) y.left.p = x;
+
+        y.p = x.p;
+
+        if (x.p === this.nil) this.root = y;
+        else if (x === x.p.left) x.p.left = y;
+        else x.p.right = y;
+
+        y.left = x;
+        x.p = y;
+    }
+
+    rotateRight(y) {
+        let x = y.left;
+        y.left = x.right;
+
+        if (x.right !== this.nil) x.right.p = y;
+
+        x.p = y.p;
+
+        if (y.p === this.nil) this.root = x;
+        else if (y === y.p.right) y.p.right = x;
+        else y.p.left = x;
+
+        x.right = y;
+        y.p = x;
+    }
+
+    insert(v) {
+        let z = new Node(v);
+        z.left = this.nil;
+        z.right = this.nil;
+
+        let y = this.nil;
+        let x = this.root;
+
+        while (x !== this.nil) {
+            y = x;
+            if (v === x.v) return false;
+            x = v < x.v ? x.left : x.right;
+        }
+
+        z.p = y;
+
+        if (y === this.nil) this.root = z;
+        else if (v < y.v) y.left = z;
+        else y.right = z;
+
+        this.fix(z);
+        return true;
+    }
+
+    fix(z) {
+        while (z.p.c === RED) {
+            if (z.p === z.p.p.left) {
+                let y = z.p.p.right;
+
+                if (y.c === RED) {
+                    z.p.c = BLACK;
+                    y.c = BLACK;
+                    z.p.p.c = RED;
+                    z = z.p.p;
+                } else {
+                    if (z === z.p.right) {
+                        z = z.p;
+                        this.rotateLeft(z);
+                    }
+
+                    z.p.c = BLACK;
+                    z.p.p.c = RED;
+                    this.rotateRight(z.p.p);
+                }
+            } else {
+                let y = z.p.p.left;
+
+                if (y.c === RED) {
+                    z.p.c = BLACK;
+                    y.c = BLACK;
+                    z.p.p.c = RED;
+                    z = z.p.p;
+                } else {
+                    if (z === z.p.left) {
+                        z = z.p;
+                        this.rotateRight(z);
+                    }
+
+                    z.p.c = BLACK;
+                    z.p.p.c = RED;
+                    this.rotateLeft(z.p.p);
+                }
+            }
+        }
+
+        this.root.c = BLACK;
+    }
+}
+
+let tree = new RBTree();
+
+function drawTree() {
+    const svg = document.getElementById("svg");
+    svg.innerHTML = "";
+
+    if (tree.root === tree.nil) return;
+
+    let nodes = [];
+    let index = 0;
+    let maxDepth = 0;
+
+    function arrange(n, depth) {
+        if (n === tree.nil) return;
+
+        arrange(n.left, depth + 1);
+
+        n.x = 65 + index * 95;
+        n.y = 65 + depth * 105;
+        index++;
+        maxDepth = Math.max(maxDepth, depth);
+
+        nodes.push(n);
+
+        arrange(n.right, depth + 1);
+    }
+
+    arrange(tree.root, 0);
+
+    svg.setAttribute("width", Math.max(600, index * 95 + 60));
+    svg.setAttribute("height", Math.max(450, (maxDepth + 1) * 105 + 60));
+
+    function line(n, child) {
+        if (child === tree.nil) return;
+
+        const l = document.createElementNS(
+            "http://www.w3.org/2000/svg", "line"
+        );
+
+        l.setAttribute("x1", n.x);
+        l.setAttribute("y1", n.y);
+        l.setAttribute("x2", child.x);
+        l.setAttribute("y2", child.y);
+        l.setAttribute("stroke", "#64748b");
+        l.setAttribute("stroke-width", "3");
+
+        svg.appendChild(l);
+    }
+
+    nodes.forEach(n => {
+        line(n, n.left);
+        line(n, n.right);
+    });
+
+    nodes.forEach(n => {
+        const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg", "circle"
+        );
+
+        circle.setAttribute("cx", n.x);
+        circle.setAttribute("cy", n.y);
+        circle.setAttribute("r", 27);
+        circle.setAttribute("fill",
+            n.c === RED ? "#ef4444" : "#202938");
+        circle.setAttribute("stroke", "white");
+        circle.setAttribute("stroke-width", "3");
+
+        svg.appendChild(circle);
+
+        const text = document.createElementNS(
+            "http://www.w3.org/2000/svg", "text"
+        );
+
+        text.setAttribute("x", n.x);
+        text.setAttribute("y", n.y + 6);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("font-size", "17");
+        text.setAttribute("font-weight", "bold");
+        text.setAttribute("fill", "white");
+        text.textContent = n.v;
+
+        svg.appendChild(text);
+    });
+}
+
+function insert() {
+    const input = document.getElementById("num");
+    const v = input.value.trim();
+
+    if (v === "" || !Number.isSafeInteger(Number(v))) {
+        document.getElementById("status").textContent =
+            "Please enter a valid integer.";
+        return;
+    }
+
+    if (!tree.insert(Number(v))) {
+        document.getElementById("status").textContent =
+            "Duplicate values are not allowed.";
+        return;
+    }
+
+    document.getElementById("status").textContent =
+        "Inserted " + v + " successfully. Tree balanced.";
+
+    input.value = "";
+    drawTree();
+}
+
+function example() {
+    tree = new RBTree();
+
+    [10, 20, 30, 15, 25, 5, 1].forEach(v => {
+        tree.insert(v);
+    });
+
+    document.getElementById("status").textContent =
+        "Example loaded successfully.";
+
+    drawTree();
+}
+
+function reset() {
+    tree = new RBTree();
+    document.getElementById("status").textContent =
+        "Tree cleared.";
+
+    drawTree();
+}
+
+drawTree();
+</script>
+
+</body>
+</html>
