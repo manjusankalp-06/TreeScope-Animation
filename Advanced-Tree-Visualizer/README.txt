@@ -32,5 +32,12 @@ RUN ON macOS USING TERMINAL
 No npm install, Python source file, Live Server extension, or external JavaScript library is required.
 The Python command only serves the static website files.
 
+RUN TESTS (PYTHON / PYTEST)
+1. Activate the virtual environment:
+   source ../.venv/bin/activate
+2. Run the structure invariant tests:
+   pytest -v
+
+   
 NOTE
 This is an educational visualization. The Union-Find structure is a disjoint-set forest, not a conventional binary search tree.
